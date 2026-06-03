@@ -1,7 +1,7 @@
 # Task Tracker Application
 
 ## Technology Used
-HTML CSS and Javascript used. Used local storage for storage in the browser.
+Python is used for the program. Used JSON for storage.
 
 ## Features Completed
 - Add task. Tasks can be added with name and description
@@ -10,14 +10,12 @@ HTML CSS and Javascript used. Used local storage for storage in the browser.
 - Delete task. Tasks can be deleted.
 
 ## How to Run
-Simply running a server on the index.html file will make the project availabe. style.css and script.js should be in the same base directory.
-We can use live server for this purpose or python uvicorn will also work.
+Simply running main.py file will start the program. data_python.json should be in the same base directory. No dependancies other than base python.
 
 ## Challenges Faced
-- Started with browser storage but realised very soon that the data is lost on refresh.
-- Manually inserting child components into a div object made it difficult to pass dynamic values to button input for delete tasks function. Had to switch to string to hmtl parsing. 
-There was limited access to React modules which resulted in using html and javascript for inserting document objects which is problematic for big applications.
+- UUID object could not be parse by json class. Converted it to string. 
+- There was limited access to frontend modules which resulted in using terminal interface for user interaction which is inconvinient for the user.
 
 ## Improvements Planned
-- Convert to json storage as an initial storage solution. This would be more reliable and permanent than local storage.
-- Use a database solution with python, fastapi and mongodb.
+- Convert to SQLite storage as a more permanent storage solution. This would be more reliable and permanent than JSON storage.
+- Use a flask solution with mongodb.
