@@ -1,0 +1,32 @@
+[
+    {
+        "name": "hello",
+        "description": "say hi to everyone",
+        "status": false,
+        "id": "465d01a9-2ab6-4459-bd9c-6c46b6458769"
+    },
+    {
+        "name": "water",
+        "description": "drink two litres of water today",
+        "status": false,
+        "id": "9a4a82c3-68c8-4e07-bf11-c0cf28dca42c"
+    },
+    {
+        "name": "task",
+        "description": "do todays task",
+        "status": false,
+        "id": "6b9dd0cd-7285-43de-9fa1-f81f01c2779f"
+    },
+    {
+        "name": "review",
+        "description": "review and make improvements to yesterday's task",
+        "status": false,
+        "id": "56292408-8bce-4475-8866-e3e9c051df26"
+    },
+    {
+        "name": "lunch",
+        "description": "have lunch",
+        "status": false,
+        "id": "55f4078f-0d8d-43d1-9732-e3e804467229"
+    }
+]
