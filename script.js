@@ -72,7 +72,10 @@ function getTasks() {  // this function prints the tasks in the html file
                     const tempId = x[i]["id"];
                     let string = `
                         <div id = "${tempId}" class="task">
-                        <input id="${tempId}checkbox" title="click to mark as complete" type="checkbox" onchange= changeStatus("${tempId}") ${x[i]["status"] ? "checked" : ""}>
+                        <div style="flex-direction:row">
+                            <input id="${tempId}checkbox" type="checkbox" onchange= changeStatus("${tempId}") ${x[i]["status"] ? "checked" : ""}>
+                            <span id="${tempId}checkboxcontent">${x[i]["status"] ? "[Completed]":"[Not Done]"}</span>
+                        </div>
                         <br>
                         <span>${x[i]["name"]}</span><br>
                         <span>${x[i]["description"]}</span><br>
@@ -121,6 +124,7 @@ function deleteTask(taskid){ // this function is to remove the tasks from both t
 function changeStatus(taskid) { // this function is called everytime a checkbox is checked or unchecked to update storage
     taskid = taskid.trim();
     let checkbox = document.getElementById(taskid+"checkbox");
+    let checkboxContent = document.getElementById(taskid+"checkboxcontent");
     var x = localStorage.getItem("tasks");
     if (x) {
         x = JSON.parse(x);
@@ -129,12 +133,13 @@ function changeStatus(taskid) { // this function is called everytime a checkbox 
                 if(x[i]['status']) {
                     x[i]['status'] = false;
                     checkbox.checked = false;
-                    checkbox.title = "Click to mark as complete";
+                    checkboxContent.innerText = "[Not Done]";
+
                 }
                 else{ 
                     x[i]['status'] = true;
                     checkbox.checked = true;
-                    checkbox.title = "Click to unmark as complete";
+                    checkboxContent.innerText = "[Completed]";
                 }
             }
         }
