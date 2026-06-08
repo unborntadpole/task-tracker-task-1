@@ -1,15 +1,52 @@
+function validate(taskName,taskDescription){
+    //checking presence
+    if (! (taskName && taskDescription)){
+        let message = "Please enter task ";
+        if (!taskName){
+            if (!taskDescription){
+                message += "name and description";
+            }
+            else{
+                message += "name";
+            }
+        } 
+        else {
+            message += "description"
+        }
+        alert(message);
+        return false;
+    }
+    //checking length
+    if (taskName.length > 20){
+        alert("task name too long");
+        return false;
+    }
+    if (taskDescription.length > 60){
+        alert("task description too long");
+        return false;
+    }
+    return true;
+}
+
 
 // this function is called when add task button is clicked
 function addTask() {
-    const taskName = document.getElementById("taskName").value || "no name";
-    const taskDescription = document.getElementById("taskDescription").value;
+    const taskName = document.getElementById("taskName");
+    const taskDescription = document.getElementById("taskDescription");
+    if (!validate(taskName.value ,taskDescription.value)){
 
+        return;
+    }
     let newTask = {
-        "name": taskName,
-        "description": taskDescription,
+        "name": taskName.value,
+        "description": taskDescription.value,
         "status": false,
         "id": crypto.randomUUID()
     }; // this is the format i am using for the data storage
+
+    //clearing the tasknamae and desc test inputs
+    taskName.value = "";
+    taskDescription.value = "";
 
     let tasks = [];
 
@@ -18,68 +55,53 @@ function addTask() {
     } else tasks = [];
     tasks.push(newTask);
     localStorage.setItem("tasks", JSON.stringify(tasks));
-    
     getTasks(); // this is so that the added task is updated
 }
 
 function getTasks() {  // this function prints the tasks in the html file
     var x = localStorage.getItem("tasks");
-    // var x = [];
-    // try {
-    //     const response = await fetch('data.json');
-    //     if (!response.ok) {
-    //     throw new Error(`Response status: ${response.status}`);
-    //     }
-    //     const result = await response.json();
-    //     console.log(result);
-    //     x = result;
-    // } catch (error) {
-    //     console.error(error.message);
-    // }
-
-    // console.log(x);
     if (x) {
         x = JSON.parse(x);
-        // console.log(x)
         let tasks = "";
-        for (i = 0; i < x.length; i++ ){
-                if (tasks == ""){
-                    tasks += "<h3>Tasks List</h3><br><br>";
-                }
-                const tempId = x[i]["id"];
-                let string = `
-                    <div id = "${tempId}" class="task">
-                    <input id="${tempId}checkbox" type="checkbox" onchange= changeStatus("${tempId}") ${x[i]["status"] ? "checked" : ""}>
-                    <br>
-                    <span>${x[i]["name"]}</span><br>
-                    <span>${x[i]["description"]}</span><br>
-                    <button onclick= deleteTask("${tempId}")>Delete Task</button>
-                    <br><br>
-                    </div>
-                `;
-                tasks += string
+        if (x.length > 0){
+            document.getElementById("tasks-display").style.display = "";
+            document.getElementById("no-task-display").style.display = "none";
+            for (i = 0; i < x.length; i++ ){
+                    if (tasks == ""){
+                    }
+                    const tempId = x[i]["id"];
+                    let string = `
+                        <div id = "${tempId}" class="task">
+                        <input id="${tempId}checkbox" title="click to mark as complete" type="checkbox" onchange= changeStatus("${tempId}") ${x[i]["status"] ? "checked" : ""}>
+                        <br>
+                        <span>${x[i]["name"]}</span><br>
+                        <span>${x[i]["description"]}</span><br>
+                        <button onclick= deleteTask("${tempId}")>Delete Task</button>
+                        <br><br>
+                        </div>
+                    `;
+                    tasks += string
+            }
+            document.getElementById("tasks-inner").innerHTML = `
+                <br><br>
+                ${tasks}     
+            `;
         }
-        document.getElementById("tasks").innerHTML = `
-            <br><br>
-            ${tasks}     
-        `;
+        else {
+            document.getElementById("tasks-display").style.display = "none";
+            document.getElementById("no-task-display").style.display = "";
+        }
     }
 }
 
+
 function deleteTask(taskid){ // this function is to remove the tasks from both the localstorage array and the html document
+    var result = confirm("Want to delete?");
+    if (!result) {
+        return;
+    }
     document.getElementById(taskid).remove();
     var x = localStorage.getItem("tasks");
-    // try {
-    //     const response = await fetch('data.json');
-    //     if (!response.ok) {
-    //     throw new Error(`Response status: ${response.status}`);
-    //     }
-    //     const result = await response.json();
-    //     console.log(result);
-    //     x = result;
-    // } catch (error) {
-    //     console.error(error.message);
-    // }
     if (x) {
         x = JSON.parse(x);
         for (i = 0; i < x.length; i++ ){
@@ -89,6 +111,10 @@ function deleteTask(taskid){ // this function is to remove the tasks from both t
         }
         // console.log(x);
         localStorage.setItem("tasks", JSON.stringify(x));
+        if (x.length == 0) {
+            document.getElementById("tasks-display").style.display = "none";
+            document.getElementById("no-task-display").style.display = "";
+        }
     }
 }
 
@@ -103,10 +129,12 @@ function changeStatus(taskid) { // this function is called everytime a checkbox 
                 if(x[i]['status']) {
                     x[i]['status'] = false;
                     checkbox.checked = false;
+                    checkbox.title = "Click to mark as complete";
                 }
                 else{ 
                     x[i]['status'] = true;
                     checkbox.checked = true;
+                    checkbox.title = "Click to unmark as complete";
                 }
             }
         }

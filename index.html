@@ -6,14 +6,18 @@
 <body>
     <h1>Task Tracker</h1>
     <div id="addTask">
-        <input type="text" id="taskName" value="" placeholder="task name">
+        <input type="text" id="taskName" value="hello" placeholder="task name">
 
-        <input type="text" id="taskDescription" value="" placeholder="task description">
+        <input type="text" id="taskDescription" value="hello" placeholder="task description">
         <button onclick="addTask()">
             Click to add task
         </button>
     </div>
     <div id="tasks">
+        <h3 id="no-task-display" >Add some tasks first !!</h3>
+        <h3 id="tasks-display">Tasks List</h3>
+        <br><br>
+        <div id="tasks-inner"></div>
     </div>
 </body>
 <script type="text/javascript" src="script.js"></script>
