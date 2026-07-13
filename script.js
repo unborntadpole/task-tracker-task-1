@@ -1,31 +1,35 @@
+const MAX_TASK_NAME_LENGTH = 20;
+const MAX_TASK_DESCRIPTION_LENGTH = 60;
+
+
 function validate(taskName,taskDescription){
     //checking presence
+    message = "";
     if (! (taskName && taskDescription)){
-        let message = "Please enter task ";
+        message += "Please enter task ";
         if (!taskName){
             if (!taskDescription){
-                message += "name and description";
+                message += "name and description.\n";
             }
             else{
-                message += "name";
+                message += "name.\n";
             }
         } 
         else {
-            message += "description"
+            message += "description.\n"
         }
-        alert(message);
-        return false;
     }
     //checking length
-    if (taskName.length > 20){
-        alert("task name too long");
-        return false;
+    if (taskName.length > MAX_TASK_NAME_LENGTH){
+        message += `Task name must be less than ${MAX_TASK_NAME_LENGTH} chars.\n`;
     }
-    if (taskDescription.length > 60){
-        alert("task description too long");
-        return false;
+    if (taskDescription.length > MAX_TASK_DESCRIPTION_LENGTH){
+        message += `Task description must be less than ${MAX_TASK_DESCRIPTION_LENGTH} chars.\n`;
     }
-    return true;
+
+    if (message === '') return true;
+    alert(message);
+    return false;
 }
 
 
@@ -147,4 +151,12 @@ function changeStatus(taskid) { // this function is called everytime a checkbox 
     }
 }
 
+const enterKey = (e) => {
+    if (e.key === "Enter"){
+        e.preventDefault();
+        addTask();
+    }
+}
+
+document.addEventListener("keydown", enterKey)
 getTasks() // this is to load the tasks everytime the page is loaded
