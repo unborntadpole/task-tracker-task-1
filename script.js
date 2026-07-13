@@ -79,7 +79,7 @@ function getTasks() {  // this function prints the tasks in the html file
                         <br>
                         <span>${x[i]["name"]}</span><br>
                         <span>${x[i]["description"]}</span><br>
-                        <button onclick= deleteTask("${tempId}")>Delete Task</button>
+                        <button onclick= "deleteTask('${tempId}', '${x[i]["name"]}')">Delete Task</button>
                         <br><br>
                         </div>
                     `;
@@ -98,8 +98,8 @@ function getTasks() {  // this function prints the tasks in the html file
 }
 
 
-function deleteTask(taskid){ // this function is to remove the tasks from both the localstorage array and the html document
-    var result = confirm("Want to delete?");
+function deleteTask(taskid, name){ // this function is to remove the tasks from both the localstorage array and the html document
+    var result = confirm(`Want to delete task '${name}'?`);
     if (!result) {
         return;
     }
